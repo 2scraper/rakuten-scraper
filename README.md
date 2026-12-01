@@ -804,6 +804,16 @@ developer API. It reads the same JSON payload the search and item pages are
 built from, so its rows carry what a shopper sees on those pages, Rakuten
 points and shop names included, with sponsored placements left out.
 
+### Is there a Rakuten scraper API?
+
+No hosted API: this is a command-line tool you run yourself, and one command
+writes the rows to JSON or CSV with a `.meta.json` file beside them that
+records whether the run completed. Rakuten's own developer API is the
+official route; this scraper fits when you want the rows a shopper sees on
+the search and item pages, Rakuten points and shop names included. To run it
+on a schedule, put the [Quick start](#quick-start) command in cron or a CI
+job.
+
 ### Do I need a proxy, a 2Captcha key or an account?
 
 No. On 2026-11-09 the Quick start command returned 135 rows, complete, exit 0,
