@@ -1521,10 +1521,15 @@ def _reference_price(island: dict) -> Tuple[Optional[float], Optional[str]]:
     price"); recording the label means a second kind shows up in the data
     instead of silently becoming a negative discount.
     """
-    for sku in ((island.get("purchaseInfo") or {}).get("sku") or []):
-        if not isinstance(sku, dict):
-            continue
+    purchase = island.get("purchaseInfo") or {}
+    # Per-SKU first, then purchaseInfo itself: on 2026-12-10 three items
+    # without variants had no `sku` list and carried doublePrice there.
+    candidates = [s for s in (purchase.get("sku") or []) if isinstance(s, dict)]
+    candidates.append(purchase)
+    for sku in candidates:
         double = sku.get("doublePrice") or {}
+        if not isinstance(double, dict):
+            continue
         if not double.get("referencePriceVerified"):
             continue
         value = _number(double.get("taxIncludedVerifiedReferencePrice"))
